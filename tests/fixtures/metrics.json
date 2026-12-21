@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "start": "2026-01-01T00:00:00+00:00",
+    "end": "2026-01-01T00:05:00+00:00",
+    "step": 60,
+    "time_series": {
+      "cpu": {"values": [[1767225600, "100.0"], [1767225660, "150.0"]]},
+      "disk.0.iops.read": {"values": [[1767225660, "12.5"]]},
+      "disk.0.iops.write": {"values": [[1767225660, "7"]]},
+      "disk.0.bandwidth.read": {"values": [[1767225660, "2000000"]]},
+      "disk.0.bandwidth.write": {"values": [[1767225660, "500000"]]},
+      "network.0.pps.in": {"values": [[1767225660, "100"]]},
+      "network.0.pps.out": {"values": [[1767225660, "200"]]},
+      "network.0.bandwidth.in": {"values": [[1767225660, "125000"]]},
+      "network.0.bandwidth.out": {"values": [[1767225660, "250000"]]}
+    }
+  }
+}

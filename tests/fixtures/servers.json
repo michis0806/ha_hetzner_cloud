@@ -1,0 +1,63 @@
+{
+  "servers": [
+    {
+      "id": 1001,
+      "name": "web-01",
+      "status": "running",
+      "created": "2025-03-14T09:26:53+00:00",
+      "server_type": {
+        "id": 22,
+        "name": "cx22",
+        "description": "Example 2 vCPU",
+        "cores": 2,
+        "memory": 4.0,
+        "disk": 40,
+        "cpu_type": "shared",
+        "architecture": "x86"
+      },
+      "datacenter": {"id": 3, "name": "fsn1-dc14"},
+      "location": {"id": 1, "name": "fsn1", "city": "Falkenstein", "country": "DE", "network_zone": "eu-central"},
+      "public_net": {
+        "ipv4": {"id": 501, "ip": "203.0.113.10", "blocked": false, "dns_ptr": "web-01.example.net"},
+        "ipv6": {"id": 502, "ip": "2001:db8:1::/64", "blocked": false},
+        "floating_ips": [],
+        "firewalls": []
+      },
+      "image": {"id": 700, "type": "system", "name": "ubuntu-24.04", "description": "Ubuntu 24.04"},
+      "ingoing_traffic": 5368709120,
+      "outgoing_traffic": 2199023255552,
+      "included_traffic": 10995116277760,
+      "backup_window": null,
+      "rescue_enabled": false,
+      "locked": false,
+      "protection": {"delete": true, "rebuild": false},
+      "labels": {"env": "example"}
+    },
+    {
+      "id": 1002,
+      "name": "db-01",
+      "status": "off",
+      "created": "2025-04-01T12:00:00+00:00",
+      "server_type": {
+        "id": 23,
+        "name": "cx32",
+        "cores": 4,
+        "memory": 8,
+        "disk": 80,
+        "cpu_type": "shared",
+        "architecture": "x86"
+      },
+      "location": {"id": 2, "name": "nbg1", "city": "Nuremberg", "country": "DE"},
+      "public_net": {"ipv4": {"ip": "203.0.113.20"}, "ipv6": {"ip": "2001:db8:2::/64"}},
+      "image": {"name": "debian-12", "description": null},
+      "ingoing_traffic": null,
+      "outgoing_traffic": 1073741824,
+      "included_traffic": 0,
+      "backup_window": "22-02",
+      "rescue_enabled": true,
+      "locked": true,
+      "protection": {"delete": false, "rebuild": true}
+    }
+  ],
+  "meta": {"pagination": {"page": 1, "per_page": 50, "previous_page": null, "next_page": null, "last_page": 1, "total_entries": 2}}
+}

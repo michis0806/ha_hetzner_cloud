@@ -1,0 +1,11 @@
+{
+  "id": 1003,
+  "name": "sparse-01",
+  "status": "migrating",
+  "server_type": {"name": "cx22", "cores": null, "memory": null},
+  "public_net": {"ipv4": null, "ipv6": null},
+  "image": null,
+  "location": null,
+  "protection": null,
+  "created": "not-a-date"
+}

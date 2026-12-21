@@ -1,0 +1,1 @@
+{"action": {"id": 9001, "command": "reboot_server", "status": "error", "progress": 50, "started": "2026-01-01T00:00:00+00:00", "finished": "2026-01-01T00:00:05+00:00", "resources": [], "error": {"code": "action_failed", "message": "The action did not complete"}}}

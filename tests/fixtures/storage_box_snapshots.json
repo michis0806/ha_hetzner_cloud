@@ -1,0 +1,7 @@
+{
+  "snapshots": [
+    {"id": 1, "name": "snap-a", "description": "", "is_automatic": true, "stats": {"size": 1024, "size_filesystem": 2048}, "created": "2026-02-01T00:00:00+00:00", "storage_box": 3001},
+    {"id": 2, "name": "snap-b", "description": "Created by Home Assistant", "is_automatic": false, "stats": {"size": 2048}, "created": "2026-03-01T10:30:00+00:00", "storage_box": 3001},
+    {"id": 3, "name": "snap-c", "is_automatic": false, "stats": null, "created": null, "storage_box": 3001}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "storage_boxes": [
+    {
+      "id": 3001,
+      "name": "backup-box",
+      "username": "u900001",
+      "status": "active",
+      "created": "2025-01-05T08:00:00+00:00",
+      "storage_box_type": {"id": 11, "name": "bx11", "description": "Example 1 TB", "size": 1000000000000, "snapshot_limit": 10, "subaccounts_limit": 100},
+      "location": {"id": 1, "name": "fsn1", "city": "Falkenstein", "country": "DE"},
+      "labels": {},
+      "protection": {"delete": false},
+      "access_settings": {"reachable_externally": false, "samba_enabled": true, "ssh_enabled": true, "webdav_enabled": false, "zfs_enabled": false},
+      "server": "u900001.your-storagebox.de",
+      "system": "FSN1-BX999",
+      "stats": {"size": 400000000000, "size_data": 300000000000, "size_snapshots": 100000000000},
+      "snapshot_plan": null
+    }
+  ],
+  "meta": {"pagination": {"page": 1, "per_page": 50, "previous_page": null, "next_page": null, "last_page": 1, "total_entries": 1}}
+}

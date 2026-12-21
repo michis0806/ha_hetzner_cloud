@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+build/
+dist/
+.vscode/
+.idea/
+.DS_Store
+# Home Assistant dev instance
+/config/
+*.log
+.env

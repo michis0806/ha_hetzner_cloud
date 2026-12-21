@@ -1,0 +1,6 @@
+# pytest-homeassistant-custom-component pins the matching Home Assistant release
+# (and pytest-cov); the tests need nothing else, they use an in-process WebDAV
+# server on 127.0.0.1.
+pytest-homeassistant-custom-component
+pytest-cov
+ruff

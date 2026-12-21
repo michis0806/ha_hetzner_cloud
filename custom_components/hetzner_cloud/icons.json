@@ -1,0 +1,127 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "backups": {
+        "default": "mdi:backup-restore",
+        "state": {
+          "off": "mdi:cloud-off-outline"
+        }
+      },
+      "rescue_mode": {
+        "default": "mdi:lifebuoy"
+      },
+      "locked": {
+        "default": "mdi:lock-open-variant-outline",
+        "state": {
+          "on": "mdi:lock"
+        }
+      },
+      "delete_protection": {
+        "default": "mdi:shield-off-outline",
+        "state": {
+          "on": "mdi:shield-lock"
+        }
+      },
+      "snapshot_plan": {
+        "default": "mdi:calendar-clock"
+      },
+      "reachable_externally": {
+        "default": "mdi:earth-off",
+        "state": {
+          "on": "mdi:earth"
+        }
+      },
+      "ssh_enabled": {
+        "default": "mdi:console-network"
+      },
+      "samba_enabled": {
+        "default": "mdi:folder-network"
+      },
+      "webdav_enabled": {
+        "default": "mdi:web"
+      }
+    },
+    "button": {
+      "reset": {
+        "default": "mdi:restart-alert"
+      },
+      "power_off": {
+        "default": "mdi:power-plug-off"
+      },
+      "create_snapshot": {
+        "default": "mdi:camera-plus"
+      }
+    },
+    "sensor": {
+      "server_status": {
+        "default": "mdi:server",
+        "state": {
+          "running": "mdi:server",
+          "off": "mdi:server-off",
+          "starting": "mdi:server-plus",
+          "stopping": "mdi:server-minus",
+          "unknown": "mdi:server-remove"
+        }
+      },
+      "included_traffic_usage": {
+        "default": "mdi:swap-vertical"
+      },
+      "cpu_usage": {
+        "default": "mdi:cpu-64-bit"
+      },
+      "disk_read_iops": {
+        "default": "mdi:harddisk"
+      },
+      "disk_write_iops": {
+        "default": "mdi:harddisk"
+      },
+      "network_in_packets": {
+        "default": "mdi:lan-pending"
+      },
+      "network_out_packets": {
+        "default": "mdi:lan-pending"
+      },
+      "ipv4_address": {
+        "default": "mdi:ip-network"
+      },
+      "ipv6_network": {
+        "default": "mdi:ip-network-outline"
+      },
+      "server_type": {
+        "default": "mdi:server"
+      },
+      "location": {
+        "default": "mdi:map-marker"
+      },
+      "usage": {
+        "default": "mdi:chart-donut"
+      },
+      "storage_box_status": {
+        "default": "mdi:nas",
+        "state": {
+          "locked": "mdi:lock"
+        }
+      },
+      "snapshot_count": {
+        "default": "mdi:camera-burst"
+      },
+      "last_snapshot": {
+        "default": "mdi:camera-timer"
+      },
+      "hostname": {
+        "default": "mdi:dns"
+      },
+      "backup_location": {
+        "default": "mdi:cloud-upload",
+        "state": {
+          "none": "mdi:cloud-off-outline"
+        }
+      }
+    },
+    "switch": {
+      "power": {
+        "default": "mdi:power"
+      }
+    }
+  }
+}

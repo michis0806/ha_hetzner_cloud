@@ -1,0 +1,11 @@
+{
+  "id": 3002,
+  "name": null,
+  "status": "restoring",
+  "storage_box_type": null,
+  "location": null,
+  "access_settings": null,
+  "stats": null,
+  "protection": null,
+  "snapshot_plan": {"max_snapshots": 7, "minute": 0, "hour": 3, "day_of_week": null, "day_of_month": null}
+}

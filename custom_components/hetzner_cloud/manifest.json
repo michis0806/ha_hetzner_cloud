@@ -1,0 +1,18 @@
+{
+  "domain": "hetzner_cloud",
+  "name": "Hetzner Cloud",
+  "after_dependencies": [
+    "backup",
+    "hassio"
+  ],
+  "codeowners": [
+    "@michis0806"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/michis0806/ha-hetzner-cloud",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/michis0806/ha-hetzner-cloud/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

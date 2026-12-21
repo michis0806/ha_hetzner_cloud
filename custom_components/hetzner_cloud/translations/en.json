@@ -1,0 +1,396 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a Hetzner project",
+        "description": "Each Hetzner project has its own API token. Add the integration once per project.",
+        "data": {
+          "name": "Name",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "name": "Name for this project in Home Assistant.",
+          "api_token": "API token of the Hetzner Console project, created under Security > API tokens. A read-only token is enough for all sensors; buttons and the power switch need read & write."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The API token of {name} was rejected. Enter a new token of the same project.",
+        "data": {
+          "api_token": "API token"
+        },
+        "data_description": {
+          "api_token": "API token of the Hetzner Console project, created under Security > API tokens. A read-only token is enough for all sensors; buttons and the power switch need read & write."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure",
+        "description": "Change the name or replace the API token. Leave the token empty to keep the current one.",
+        "data": {
+          "name": "Name",
+          "api_token": "API token"
+        },
+        "data_description": {
+          "name": "Name for this project in Home Assistant.",
+          "api_token": "API token of the Hetzner Console project, created under Security > API tokens. A read-only token is enough for all sensors; buttons and the power switch need read & write."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The API token is invalid.",
+      "cannot_connect": "Failed to connect to the Hetzner API.",
+      "rate_limited": "The API rate limit of this project is exhausted. Try again in a few minutes.",
+      "maintenance": "The Hetzner API is in maintenance. Try again later.",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "project_already_configured": "A server or Storage Box of this token already belongs to another entry. Each Hetzner project can only be added once.",
+      "already_configured": "This API token is already configured.",
+      "reauth_successful": "Re-authentication was successful",
+      "reconfigure_successful": "Re-configuration was successful"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "cloud_scan_interval": "Server update interval",
+          "storage_scan_interval": "Storage Box update interval",
+          "server_metrics": "Server metrics"
+        },
+        "data_description": {
+          "cloud_scan_interval": "How often servers are polled. Each update costs one request plus one per running server if metrics are on; a project may make 3600 requests per hour.",
+          "storage_scan_interval": "How often Storage Boxes and their snapshots are polled.",
+          "server_metrics": "Fetch CPU, disk and network metrics of running servers."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "backups": {
+        "name": "Backups"
+      },
+      "rescue_mode": {
+        "name": "Rescue mode"
+      },
+      "locked": {
+        "name": "Locked"
+      },
+      "delete_protection": {
+        "name": "Delete protection"
+      },
+      "snapshot_plan": {
+        "name": "Snapshot plan"
+      },
+      "reachable_externally": {
+        "name": "External reachability"
+      },
+      "ssh_enabled": {
+        "name": "SSH"
+      },
+      "samba_enabled": {
+        "name": "Samba"
+      },
+      "webdav_enabled": {
+        "name": "WebDAV"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Reboot"
+      },
+      "reset": {
+        "name": "Hard reset"
+      },
+      "power_off": {
+        "name": "Force power off"
+      },
+      "create_snapshot": {
+        "name": "Create snapshot"
+      }
+    },
+    "sensor": {
+      "server_status": {
+        "name": "Status",
+        "state": {
+          "running": "Running",
+          "initializing": "Initializing",
+          "starting": "Starting",
+          "stopping": "Stopping",
+          "off": "Off",
+          "deleting": "Deleting",
+          "migrating": "Migrating",
+          "rebuilding": "Rebuilding",
+          "unknown": "Unknown"
+        }
+      },
+      "ingoing_traffic": {
+        "name": "Incoming traffic"
+      },
+      "outgoing_traffic": {
+        "name": "Outgoing traffic"
+      },
+      "included_traffic_usage": {
+        "name": "Included traffic used"
+      },
+      "cpu_usage": {
+        "name": "CPU usage"
+      },
+      "network_in": {
+        "name": "Network in"
+      },
+      "network_out": {
+        "name": "Network out"
+      },
+      "disk_read": {
+        "name": "Disk read"
+      },
+      "disk_write": {
+        "name": "Disk write"
+      },
+      "disk_read_iops": {
+        "name": "Disk read IOPS"
+      },
+      "disk_write_iops": {
+        "name": "Disk write IOPS"
+      },
+      "network_in_packets": {
+        "name": "Network packets in"
+      },
+      "network_out_packets": {
+        "name": "Network packets out"
+      },
+      "ipv4_address": {
+        "name": "IPv4 address"
+      },
+      "ipv6_network": {
+        "name": "IPv6 network"
+      },
+      "server_type": {
+        "name": "Server type"
+      },
+      "location": {
+        "name": "Location"
+      },
+      "created": {
+        "name": "Created"
+      },
+      "used_space": {
+        "name": "Used space"
+      },
+      "used_space_data": {
+        "name": "Used by data"
+      },
+      "used_space_snapshots": {
+        "name": "Used by snapshots"
+      },
+      "capacity": {
+        "name": "Capacity"
+      },
+      "free_space": {
+        "name": "Free space"
+      },
+      "usage": {
+        "name": "Usage"
+      },
+      "storage_box_status": {
+        "name": "Status",
+        "state": {
+          "active": "Active",
+          "initializing": "Initializing",
+          "locked": "Locked"
+        }
+      },
+      "snapshot_count": {
+        "name": "Snapshots"
+      },
+      "last_snapshot": {
+        "name": "Last snapshot"
+      },
+      "hostname": {
+        "name": "Hostname"
+      },
+      "backup_location": {
+        "name": "Backup location",
+        "state": {
+          "none": "Not used",
+          "webdav": "WebDAV",
+          "smb": "SMB network storage"
+        }
+      }
+    },
+    "switch": {
+      "power": {
+        "name": "Power"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The Hetzner API token was rejected."
+    },
+    "permission_denied": {
+      "message": "The API token is read-only. Create a token with read & write permission to use this action."
+    },
+    "rate_limited": {
+      "message": "The Hetzner API rate limit of this project is exhausted."
+    },
+    "update_failed": {
+      "message": "Error communicating with the Hetzner API: {error}"
+    },
+    "maintenance": {
+      "message": "The Hetzner API is in maintenance. Try again later."
+    },
+    "resource_limit_exceeded": {
+      "message": "A limit of the Hetzner project was reached: {error}"
+    },
+    "storage_access_lost": {
+      "message": "The API token no longer has access to Storage Boxes."
+    },
+    "action_failed": {
+      "message": "The Hetzner action failed: {error}"
+    }
+  },
+  "config_subentries": {
+    "backup_target": {
+      "entry_type": "Backup location",
+      "initiate_flow": {
+        "user": "Add backup location",
+        "reconfigure": "Change backup location"
+      },
+      "step": {
+        "user": {
+          "title": "Use a Storage Box for backups",
+          "description": "WebDAV works on every installation; this integration then provides the backup location itself. SMB adds the Storage Box as network storage and is only offered on installations with a Supervisor.",
+          "data": {
+            "storage_box_id": "Storage Box",
+            "method": "Method",
+            "setup": "Credentials"
+          },
+          "data_description": {
+            "setup": "Automatic creates a dedicated subaccount through the API (read & write token). Manual uses credentials you enter."
+          }
+        },
+        "automatic": {
+          "title": "Create subaccount",
+          "description": "Home Assistant creates a subaccount on {box} with its own folder (homeassistant/…) and only the access needed for this method. A subaccount it created earlier for this integration entry is reused if no other backup location uses it. This needs an API token with read & write permission. If the connection test fails, submitting again repeats the test with the same subaccount."
+        },
+        "automatic_smb": {
+          "title": "Create subaccount",
+          "description": "Home Assistant creates a subaccount on {box} with its own folder (homeassistant/…) and only the access needed for this method. A subaccount it created earlier for this integration entry is reused if no other backup location uses it. This needs an API token with read & write permission. If the connection test fails, submitting again repeats the test with the same subaccount. SMB connections to a Storage Box may not be encrypted, so keep the encryption of Home Assistant backups turned on. Hetzner documents that files of 4 GB and more can cause problems over SMB; for large backups WebDAV is the safer choice."
+        },
+        "manual": {
+          "title": "Enter credentials",
+          "description": "Enter the credentials of an existing subaccount (or the main account) of {box}. The matching access (WebDAV or Samba/SMB) and external reachability must be enabled for it.",
+          "data": {
+            "server": "Server",
+            "username": "Username",
+            "password": "Password",
+            "directory": "Directory"
+          },
+          "data_description": {
+            "server": "Host name of the Storage Box or subaccount, e.g. u12345-sub1.your-storagebox.de. A full address must start with https://.",
+            "username": "User name of the Storage Box or subaccount.",
+            "password": "Password of that account.",
+            "directory": "Optional folder for the backups. It is created if it does not exist."
+          }
+        },
+        "manual_smb": {
+          "title": "Enter credentials",
+          "description": "Enter the credentials of an existing subaccount (or the main account) of {box}. The matching access (WebDAV or Samba/SMB) and external reachability must be enabled for it. If this share is already mounted in Home Assistant as network storage, a second backup location for the same folder is created. SMB connections to a Storage Box may not be encrypted, so keep the encryption of Home Assistant backups turned on. Hetzner documents that files of 4 GB and more can cause problems over SMB; for large backups WebDAV is the safer choice.",
+          "data": {
+            "server": "Server",
+            "username": "Username",
+            "password": "Password",
+            "share": "Share"
+          },
+          "data_description": {
+            "server": "Host name of the Storage Box or subaccount, e.g. u12345-sub1.your-storagebox.de. A full address must start with https://.",
+            "username": "User name of the Storage Box or subaccount.",
+            "password": "Password of that account.",
+            "share": "SMB share. Leave it empty to use the user name, which is the share of a subaccount. The share of the main account is called backup."
+          }
+        },
+        "reconfigure": {
+          "title": "Change backup location",
+          "menu_options": {
+            "reset_password": "Set a new password through the API",
+            "credentials": "Enter credentials",
+            "remove": "Remove backup location"
+          }
+        },
+        "reset_password": {
+          "title": "Set a new password",
+          "description": "Home Assistant generates a new password for its subaccount and stores it as soon as Hetzner accepted it. If the connection test fails afterwards, submitting again only repeats the test."
+        },
+        "credentials": {
+          "title": "Enter credentials",
+          "description": "Enter the credentials to use from now on. Only the fields for the configured method are used.",
+          "data": {
+            "server": "Server",
+            "username": "Username",
+            "password": "Password",
+            "directory": "Directory",
+            "share": "Share"
+          },
+          "data_description": {
+            "server": "Host name of the Storage Box or subaccount, e.g. u12345-sub1.your-storagebox.de. A full address must start with https://.",
+            "username": "User name of the Storage Box or subaccount.",
+            "password": "Password of that account.",
+            "directory": "Optional folder for the backups. It is created if it does not exist.",
+            "share": "SMB share. Leave it empty to use the user name, which is the share of a subaccount. The share of the main account is called backup."
+          }
+        },
+        "remove": {
+          "title": "Remove backup location",
+          "description": "The backup location is removed from Home Assistant. Backups already on the Storage Box are never deleted. Without the options below the subaccount and the network storage stay as they are.",
+          "data": {
+            "delete_subaccount": "Delete the subaccount created by Home Assistant",
+            "delete_mount": "Remove the network storage from Home Assistant"
+          }
+        }
+      },
+      "error": {
+        "read_only_token": "The API token is read-only, so no subaccount can be created. Enter the credentials of an existing account instead, or use a token with read & write permission.",
+        "provision_failed": "The Hetzner API refused the request: {error}",
+        "invalid_backup_auth": "The Storage Box rejected the credentials.",
+        "cannot_connect_backup": "Could not connect to the Storage Box: {error}",
+        "invalid_server": "Enter a host name or an https:// address without user name, query or fragment.",
+        "mount_failed": "The Supervisor could not add the network storage: {error}"
+      },
+      "abort": {
+        "entry_not_loaded": "The integration is not loaded.",
+        "storage_unavailable": "This API token has no access to Storage Boxes.",
+        "no_storage_box_available": "Every Storage Box of this project is already used as backup location.",
+        "removed": "The backup location was removed.",
+        "reconfigure_successful": "Re-configuration was successful"
+      }
+    }
+  },
+  "selector": {
+    "backup_method": {
+      "options": {
+        "webdav": "WebDAV",
+        "smb": "SMB network storage (Supervisor)"
+      }
+    },
+    "backup_setup": {
+      "options": {
+        "automatic": "Automatic (create a subaccount)",
+        "manual": "Manual"
+      }
+    }
+  },
+  "issues": {
+    "backup_auth_failed": {
+      "title": "Storage Box backup location {name} rejects its credentials",
+      "description": "Backups to {name} fail because the Storage Box rejected the credentials. Open the Hetzner Cloud integration, choose the backup location and select Reconfigure to set a new password or enter new credentials."
+    },
+    "storage_access_lost": {
+      "title": "{name} lost access to Storage Boxes",
+      "description": "The API token of {name} still works for servers but is no longer accepted by the Storage Box API. Storage Box entities stay unavailable until access is restored; use Reconfigure to enter a token that has access."
+    }
+  }
+}
