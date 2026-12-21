@@ -126,6 +126,7 @@ Sensors:
 
 Diagnostic sensors:
 
+- Subaccounts (number of subaccounts; the `subaccounts` attribute lists user name, name, description, home directory, enabled access methods, creation time and whether this integration manages the subaccount)
 - Location
 - Server hostname
 - Backup location (not used, WebDAV or SMB; see below)

@@ -202,7 +202,7 @@ class HetznerCloudCoordinator(DataUpdateCoordinator[CloudData]):
 
 
 class HetznerStorageCoordinator(DataUpdateCoordinator[StorageData]):
-    """Fetch Storage Boxes and their snapshots."""
+    """Fetch Storage Boxes with their snapshots and subaccounts."""
 
     config_entry: HetznerConfigEntry
 
@@ -261,14 +261,22 @@ class HetznerStorageCoordinator(DataUpdateCoordinator[StorageData]):
 
         semaphore = asyncio.Semaphore(SNAPSHOT_CONCURRENCY)
 
-        async def with_snapshots(box: StorageBox) -> StorageBox:
+        async def with_details(box: StorageBox) -> StorageBox:
+            # Snapshots and subaccounts fail independently of each other.
             async with semaphore:
                 try:
                     snapshots = await self.client.async_get_storage_box_snapshots(box.id)
                 except HetznerError as err:
                     LOGGER.debug("Could not fetch snapshots of storage box %s: %s", box.id, err)
-                    return box
-            return replace(box, snapshots=tuple(snapshots))
+                else:
+                    box = replace(box, snapshots=tuple(snapshots))
+                try:
+                    subaccounts = await self.client.async_list_subaccounts(box.id)
+                except HetznerError as err:
+                    LOGGER.debug("Could not fetch subaccounts of storage box %s: %s", box.id, err)
+                else:
+                    box = replace(box, subaccounts=tuple(subaccounts))
+            return box
 
-        boxes = await asyncio.gather(*(with_snapshots(box) for box in boxes))
+        boxes = await asyncio.gather(*(with_details(box) for box in boxes))
         return StorageData(storage_boxes={box.id: box for box in boxes})

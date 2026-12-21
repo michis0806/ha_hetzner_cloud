@@ -9,12 +9,14 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_API_TOKEN
 from homeassistant.core import HomeAssistant
 
+from .api import StorageBox
 from .coordinator import HetznerConfigEntry
 
 TO_REDACT = {
     CONF_API_TOKEN,
     "title",
     "name",
+    "description",
     "username",
     "ipv4",
     "ipv6",
@@ -25,6 +27,15 @@ TO_REDACT = {
     "directory",
     "home_directory",
 }
+
+
+def _box_data(box: StorageBox) -> dict[str, Any]:
+    """Return a Storage Box as a dict; redaction only descends into lists."""
+    data = asdict(box)
+    for key in ("snapshots", "subaccounts"):
+        if data[key] is not None:
+            data[key] = list(data[key])
+    return data
 
 
 async def async_get_config_entry_diagnostics(
@@ -65,6 +76,6 @@ async def async_get_config_entry_diagnostics(
         data["storage"] = {
             "last_update_success": storage.last_update_success,
             "update_interval": str(storage.update_interval),
-            "storage_boxes": [asdict(box) for box in storage.data.storage_boxes.values()],
+            "storage_boxes": [_box_data(box) for box in storage.data.storage_boxes.values()],
         }
     return async_redact_data(data, TO_REDACT)

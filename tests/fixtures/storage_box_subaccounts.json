@@ -1,0 +1,7 @@
+{
+  "subaccounts": [
+    {"id": 4001, "storage_box": 3001, "name": "Home Assistant abcdef12", "username": "u900001-sub1", "server": "u900001-sub1.your-storagebox.de", "home_directory": "homeassistant/abcdef12", "access_settings": {"reachable_externally": true, "samba_enabled": false, "ssh_enabled": false, "webdav_enabled": true, "readonly": false}, "description": "", "labels": {"managed-by": "ha-hetzner-cloud", "ha-instance": "abcdef12"}, "created": "2026-01-10T10:00:00+00:00"},
+    {"id": 4002, "storage_box": 3001, "name": "Camera upload", "username": "u900001-sub2", "server": "u900001-sub2.your-storagebox.de", "home_directory": "cameras/garage", "access_settings": {"reachable_externally": false, "samba_enabled": true, "ssh_enabled": true, "webdav_enabled": false, "readonly": true}, "description": "Garage camera, read only", "labels": {}, "created": "2026-02-05T08:30:00+00:00"},
+    {"id": 4003, "storage_box": 3001, "name": null, "username": "u900001-sub3", "server": "u900001-sub3.your-storagebox.de", "home_directory": "scratch", "access_settings": null, "description": null, "labels": {"managed-by": "somebody-else"}, "created": null}
+  ]
+}

@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -17,7 +18,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
-from .api import Server, ServerMetrics, StorageBox
+from .api import Server, ServerMetrics, StorageBox, Subaccount
+from .backup_target import is_managed_subaccount
 from .const import (
     BACKUP_METHODS,
     CONF_METHOD,
@@ -46,6 +48,7 @@ class HetznerStorageBoxSensorEntityDescription(SensorEntityDescription):
     """Describes a Storage Box sensor."""
 
     value_fn: Callable[[StorageBox], StateType | datetime]
+    attributes_fn: Callable[[StorageBox], Mapping[str, Any] | None] | None = None
 
 
 def _status(value: str, options: list[str]) -> str | None:
@@ -86,6 +89,32 @@ def _free_space(box: StorageBox) -> int | None:
 
 def _snapshot_count(box: StorageBox) -> int | None:
     return None if box.snapshots is None else len(box.snapshots)
+
+
+def _subaccount_count(box: StorageBox) -> int | None:
+    return None if box.subaccounts is None else len(box.subaccounts)
+
+
+def _subaccount_attributes(box: StorageBox) -> dict[str, Any] | None:
+    if box.subaccounts is None:
+        return None
+    return {"subaccounts": [_subaccount_info(sub) for sub in box.subaccounts]}
+
+
+def _subaccount_info(sub: Subaccount) -> dict[str, Any]:
+    return {
+        "username": sub.username,
+        "name": sub.name,
+        "description": sub.description,
+        "home_directory": sub.home_directory,
+        "ssh": sub.ssh_enabled,
+        "samba": sub.samba_enabled,
+        "webdav": sub.webdav_enabled,
+        "reachable_externally": sub.reachable_externally,
+        "readonly": sub.readonly,
+        "created": sub.created.isoformat() if sub.created else None,
+        "managed": is_managed_subaccount(sub),
+    }
 
 
 def _last_snapshot(box: StorageBox) -> datetime | None:
@@ -326,6 +355,14 @@ STORAGE_BOX_SENSORS: tuple[HetznerStorageBoxSensorEntityDescription, ...] = (
         value_fn=_last_snapshot,
     ),
     HetznerStorageBoxSensorEntityDescription(
+        key="subaccount_count",
+        translation_key="subaccount_count",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        state_class=SensorStateClass.MEASUREMENT,
+        value_fn=_subaccount_count,
+        attributes_fn=_subaccount_attributes,
+    ),
+    HetznerStorageBoxSensorEntityDescription(
         key="location",
         translation_key="location",
         entity_category=EntityCategory.DIAGNOSTIC,
@@ -410,10 +447,20 @@ class HetznerStorageBoxSensor(HetznerStorageBoxEntity, SensorEntity):
 
     entity_description: HetznerStorageBoxSensorEntityDescription
 
+    # A list of subaccounts would bloat the database with every change.
+    _unrecorded_attributes = frozenset({"subaccounts"})
+
     @property
     def native_value(self) -> StateType | datetime:
         """Return the sensor value."""
         return self.entity_description.value_fn(self.storage_box)
+
+    @property
+    def extra_state_attributes(self) -> Mapping[str, Any] | None:
+        """Return the extra attributes of the sensor, if it has any."""
+        if (attributes_fn := self.entity_description.attributes_fn) is None:
+            return None
+        return attributes_fn(self.storage_box)
 
 
 class HetznerStorageBoxBackupSensor(HetznerStorageBoxEntity, SensorEntity):

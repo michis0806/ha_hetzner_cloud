@@ -209,6 +209,9 @@
       "last_snapshot": {
         "name": "Last snapshot"
       },
+      "subaccount_count": {
+        "name": "Subaccounts"
+      },
       "hostname": {
         "name": "Hostname"
       },

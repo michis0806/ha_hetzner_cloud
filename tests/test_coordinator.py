@@ -22,6 +22,7 @@ from .common import (
     Reply,
     advance,
     entity_id,
+    load_fixture,
     make_box,
     make_server,
     page_of,
@@ -398,3 +399,40 @@ async def test_multi_page_storage_boxes(setup_entry: SetupEntry, api: FakeHetzne
     entry = await setup_entry()
     assert len(entry.runtime_data.storage.data.storage_boxes) == 75
     assert api.count("GET", "/storage_boxes") == 2
+
+
+async def test_subaccounts_are_fetched_with_the_snapshots(
+    hass: HomeAssistant, setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.subaccounts = load_fixture("storage_box_subaccounts")
+    entry = await setup_entry()
+    box = entry.runtime_data.storage.data.storage_boxes[BOX_ID]
+    assert [s.username for s in box.subaccounts] == ["u900001-sub1", "u900001-sub2", "u900001-sub3"]
+    assert api.count("GET", r"/storage_boxes/3001/subaccounts") == 1
+    assert api.count("GET", r"/storage_boxes/3001/snapshots") == 1
+    # one more request per box and cycle, without pagination parameters
+    assert api.calls("GET", r"/storage_boxes/3001/subaccounts")[0].query == {}
+    await advance(hass, 16 * 60)
+    assert api.count("GET", r"/storage_boxes/3001/subaccounts") == 2
+    assert api.count("GET", r"/storage_boxes/3001/snapshots") == 2
+
+
+async def test_subaccount_failure_does_not_touch_snapshots(
+    setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.fail("GET", r"/storage_boxes/\d+/subaccounts", 500, "error_server")
+    storage = (await setup_entry()).runtime_data.storage
+    assert storage.last_update_success
+    box = storage.data.storage_boxes[BOX_ID]
+    assert box.subaccounts is None
+    assert [s.id for s in box.snapshots] == [1, 2, 3]
+
+
+async def test_snapshot_failure_does_not_touch_subaccounts(
+    setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.subaccounts = load_fixture("storage_box_subaccounts")
+    api.fail("GET", r"/storage_boxes/\d+/snapshots", 500, "error_server")
+    box = (await setup_entry()).runtime_data.storage.data.storage_boxes[BOX_ID]
+    assert box.snapshots is None
+    assert len(box.subaccounts) == 3

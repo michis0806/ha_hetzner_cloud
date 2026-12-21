@@ -212,6 +212,11 @@ def subaccount_labels(tag: str, entry_id: str) -> dict[str, str]:
     }
 
 
+def is_managed_subaccount(subaccount: Subaccount) -> bool:
+    """Return True if the subaccount was created by this integration."""
+    return subaccount.labels.get(SUBACCOUNT_LABEL_MANAGED_BY) == SUBACCOUNT_LABEL_MANAGED_BY_VALUE
+
+
 @callback
 def async_referenced_subaccounts(
     hass: HomeAssistant, box_id: int, *, exclude_subentry_id: str | None = None

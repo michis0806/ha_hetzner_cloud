@@ -108,6 +108,9 @@
       "last_snapshot": {
         "default": "mdi:camera-timer"
       },
+      "subaccount_count": {
+        "default": "mdi:account-multiple"
+      },
       "hostname": {
         "default": "mdi:dns"
       },

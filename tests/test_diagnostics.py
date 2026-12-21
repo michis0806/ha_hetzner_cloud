@@ -14,7 +14,7 @@ from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.hetzner_cloud.diagnostics import async_get_config_entry_diagnostics
 
-from .common import FakeHetzner, Reply, page_of
+from .common import FakeHetzner, Reply, load_fixture, page_of
 from .const import BOX_ID, CLOUD, SECRETS, SUBACCOUNT_HOST, SUBACCOUNT_ID, SUBACCOUNT_USER
 from .webdav_server import PASSWORD
 
@@ -113,6 +113,35 @@ async def test_diagnostics_keep_the_technical_content(
     assert len(box["snapshots"]) == 3
 
 
+async def test_diagnostics_redact_subaccount_data(
+    hass: HomeAssistant, setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.subaccounts = load_fixture("storage_box_subaccounts")
+    entry = await setup_entry()
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    text = json_dumps(diagnostics)
+    for value in (
+        "u900001-sub1",
+        "u900001-sub2",
+        "u900001-sub3",
+        "u900001-sub2.your-storagebox.de",
+        "Camera upload",
+        "Garage camera, read only",
+        "homeassistant/abcdef12",
+        "cameras/garage",
+        "scratch",
+    ):
+        assert value not in text, value
+    (box,) = json.loads(text)["storage"]["storage_boxes"]
+    assert len(box["subaccounts"]) == 3
+    second = box["subaccounts"][1]
+    for key in ("username", "name", "description", "server", "home_directory"):
+        assert second[key] == "**REDACTED**", key
+    # empty values stay as they are, they identify nothing
+    assert box["subaccounts"][0]["description"] == "" and box["subaccounts"][2]["name"] is None
+    assert second["id"] == 4002 and second["ssh_enabled"] and second["readonly"]
+
+
 async def test_diagnostics_show_rate_limits_by_endpoint(
     hass: HomeAssistant, setup_entry: SetupEntry, api: FakeHetzner
 ) -> None:
@@ -155,3 +184,14 @@ async def test_diagnostics_redact_smb_target(hass: HomeAssistant, setup_entry: S
     for secret in (*SECRETS, SUBACCOUNT_USER, SUBACCOUNT_HOST):
         assert secret not in text, secret
     assert diagnostics["entry"]["subentries"][0]["data"]["method"] == "smb"
+
+
+async def test_diagnostics_without_snapshot_and_subaccount_data(
+    hass: HomeAssistant, setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.fail("GET", r"/storage_boxes/\d+/snapshots", 500, "error_server")
+    api.fail("GET", r"/storage_boxes/\d+/subaccounts", 500, "error_server")
+    entry = await setup_entry()
+    diagnostics = await async_get_config_entry_diagnostics(hass, entry)
+    (box,) = diagnostics["storage"]["storage_boxes"]
+    assert box["snapshots"] is None and box["subaccounts"] is None

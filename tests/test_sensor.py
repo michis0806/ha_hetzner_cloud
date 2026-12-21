@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Awaitable, Callable
 
 import pytest
-from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
+from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -68,6 +68,7 @@ BOX_3001 = [
     ("status", "active", None),
     ("snapshot_count", 3, None),
     ("last_snapshot", "2026-03-01T10:30:00+00:00", None),
+    ("subaccount_count", 0, None),
     ("location", "fsn1", None),
     ("hostname", "u900001.your-storagebox.de", None),
     ("backup_location", "none", None),
@@ -209,6 +210,7 @@ async def test_sparse_storage_box(
 ) -> None:
     api.boxes = [load_fixture("storage_box_sparse")]
     api.add("GET", r"/storage_boxes/\d+/snapshots", Reply(status=500))
+    api.add("GET", r"/storage_boxes/\d+/subaccounts", Reply(status=500))
     await setup_entry()
     for key in (
         "used_space",
@@ -220,6 +222,7 @@ async def test_sparse_storage_box(
         "status",
         "snapshot_count",
         "last_snapshot",
+        "subaccount_count",
         "location",
         "hostname",
     ):
@@ -306,3 +309,102 @@ def test_metric_value_functions_tolerate_missing_metrics() -> None:
     ]
     assert len(metric_sensors) == 3
     assert all(description.value_fn(server, None) is None for description in metric_sensors)
+
+
+# Subaccounts
+
+SUBACCOUNTS_3001 = [
+    {
+        "username": "u900001-sub1",
+        "name": "Home Assistant abcdef12",
+        "description": "",
+        "home_directory": "homeassistant/abcdef12",
+        "ssh": False,
+        "samba": False,
+        "webdav": True,
+        "reachable_externally": True,
+        "readonly": False,
+        "created": "2026-01-10T10:00:00+00:00",
+        "managed": True,
+    },
+    {
+        "username": "u900001-sub2",
+        "name": "Camera upload",
+        "description": "Garage camera, read only",
+        "home_directory": "cameras/garage",
+        "ssh": True,
+        "samba": True,
+        "webdav": False,
+        "reachable_externally": False,
+        "readonly": True,
+        "created": "2026-02-05T08:30:00+00:00",
+        "managed": False,
+    },
+    {
+        "username": "u900001-sub3",
+        "name": None,
+        "description": "",
+        "home_directory": "scratch",
+        "ssh": False,
+        "samba": False,
+        "webdav": False,
+        "reachable_externally": False,
+        "readonly": False,
+        "created": None,
+        "managed": False,
+    },
+]
+
+
+async def test_subaccount_sensor_lists_subaccounts(
+    hass: HomeAssistant, setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.subaccounts = load_fixture("storage_box_subaccounts")
+    await setup_entry()
+    eid = entity_id(hass, "sensor", "storage_box_3001_subaccount_count")
+    state = hass.states.get(eid)
+    assert state.state == "3"
+    assert state.attributes["subaccounts"] == SUBACCOUNTS_3001
+    assert er.async_get(hass).async_get(eid).entity_category == EntityCategory.DIAGNOSTIC
+    # no hostnames or labels in the attribute
+    assert all(
+        "server" not in sub and "labels" not in sub for sub in state.attributes["subaccounts"]
+    )
+
+
+async def test_subaccount_sensor_without_subaccounts(
+    hass: HomeAssistant, setup_entry: SetupEntry
+) -> None:
+    await setup_entry()
+    state = hass.states.get(entity_id(hass, "sensor", "storage_box_3001_subaccount_count"))
+    assert state.state == "0"
+    assert state.attributes["subaccounts"] == []
+
+
+async def test_subaccount_failure_keeps_box_and_snapshots(
+    hass: HomeAssistant, setup_entry: SetupEntry, api: FakeHetzner
+) -> None:
+    api.fail("GET", r"/storage_boxes/\d+/subaccounts", 500, "error_server")
+    entry = await setup_entry()
+    assert entry.runtime_data.storage.last_update_success
+    state = hass.states.get(entity_id(hass, "sensor", "storage_box_3001_subaccount_count"))
+    assert state.state == STATE_UNKNOWN
+    assert "subaccounts" not in state.attributes
+    assert (
+        hass.states.get(entity_id(hass, "sensor", "storage_box_3001_snapshot_count")).state == "3"
+    )
+    assert hass.states.get(entity_id(hass, "sensor", "storage_box_3001_used_space")).state != (
+        STATE_UNKNOWN
+    )
+
+
+async def test_subaccount_list_is_not_recorded(
+    hass: HomeAssistant, init_integration: MockConfigEntry
+) -> None:
+    eid = entity_id(hass, "sensor", "storage_box_3001_subaccount_count")
+    entity = hass.data["entity_components"]["sensor"].get_entity(eid)
+    assert "subaccounts" in entity._Entity__combined_unrecorded_attributes
+    other = hass.data["entity_components"]["sensor"].get_entity(
+        entity_id(hass, "sensor", "storage_box_3001_snapshot_count")
+    )
+    assert not other.extra_state_attributes

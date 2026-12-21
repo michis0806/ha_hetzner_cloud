@@ -123,6 +123,7 @@ class FakeHetzner:
         self.boxes: list[dict[str, Any]] = load_fixture("storage_boxes")["storage_boxes"]
         self.metrics: dict[str, Any] = load_fixture("metrics")
         self.snapshots: dict[str, Any] = load_fixture("storage_box_snapshots")
+        self.subaccounts: dict[str, Any] = {"subaccounts": []}
         for base in (CLOUD, HETZNER):
             pattern = re.compile(f"^{re.escape(base)}/")
             for method in ("get", "post", "delete", "put"):
@@ -131,6 +132,7 @@ class FakeHetzner:
         self.add("GET", r"/servers/\d+/metrics", lambda _: Reply(body=self.metrics))
         self.add("GET", r"/storage_boxes", lambda req: page_of("storage_boxes", self.boxes, req))
         self.add("GET", r"/storage_boxes/\d+/snapshots", lambda _: Reply(body=self.snapshots))
+        self.add("GET", r"/storage_boxes/\d+/subaccounts", lambda _: Reply(body=self.subaccounts))
 
     def add(
         self,

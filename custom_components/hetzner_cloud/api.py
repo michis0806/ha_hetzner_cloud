@@ -341,6 +341,7 @@ class StorageBox:
     delete_protection: bool
     created: datetime | None
     snapshots: tuple[StorageBoxSnapshot, ...] | None = field(default=None)
+    subaccounts: tuple[Subaccount, ...] | None = field(default=None)
 
     @classmethod
     def from_api(cls, data: Mapping[str, Any]) -> StorageBox:
@@ -391,6 +392,9 @@ class Subaccount:
     webdav_enabled: bool
     reachable_externally: bool
     readonly: bool
+    description: str = ""
+    ssh_enabled: bool = False
+    created: datetime | None = None
 
     @classmethod
     def from_api(cls, data: Mapping[str, Any]) -> Subaccount:
@@ -412,6 +416,9 @@ class Subaccount:
             webdav_enabled=bool(access.get("webdav_enabled")),
             reachable_externally=bool(access.get("reachable_externally")),
             readonly=bool(access.get("readonly")),
+            description=str(data.get("description") or ""),
+            ssh_enabled=bool(access.get("ssh_enabled")),
+            created=_parse_datetime(data.get("created")),
         )
 
 

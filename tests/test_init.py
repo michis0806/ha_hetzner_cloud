@@ -60,8 +60,8 @@ async def test_setup_creates_devices_and_entities(
     box = _device(hass, f"storage_box_{BOX_ID}")
     assert (box.name, box.model, box.serial_number) == ("backup-box", "bx11", "3001")
     entities = er.async_entries_for_config_entry(er.async_get(hass), init_integration.entry_id)
-    # 2 servers x (18 sensors + 4 binary sensors + 4 buttons + 1 switch) + a box (12 + 5 + 1)
-    assert len(entities) == 2 * 27 + 18
+    # 2 servers x (18 sensors + 4 binary sensors + 4 buttons + 1 switch) + a box (13 + 5 + 1)
+    assert len(entities) == 2 * 27 + 19
     # defaults: expensive or dangerous actions and noisy metrics start disabled
     disabled = {e.unique_id for e in entities if e.disabled_by}
     assert {
