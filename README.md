@@ -52,7 +52,7 @@ HACS is built into Home Assistant as the Marketplace starting with 2026.11.
 
 ### Manual
 
-1. Download this repository from `https://github.com/michis0806/ha_hetzner_cloud` (Code, then Download ZIP), or a release from the releases page once one exists.
+1. Download the latest release from `https://github.com/michis0806/ha_hetzner_cloud/releases`.
 2. Copy the `custom_components/hetzner_cloud` directory into the `custom_components` directory of your Home Assistant configuration.
 3. Restart Home Assistant.
 
@@ -188,13 +188,13 @@ If the Storage Box rejects the stored credentials during a backup, a repair issu
 
 ### Backup location status
 
-The backup location feature is new and has not yet been used with a real Storage Box. Verified so far:
+The backup location feature is new. Verified so far:
 
+- Automatic WebDAV setup on a real Storage Box: creating the subaccount, taking it over again on a second attempt, and uploading backups of up to 5.4 GB.
 - Uploads, downloads, listing and deleting through WebDAV, against a local test server, including interrupted transfers, a full disk (HTTP 507), servers without MOVE, and a streamed 300 MB upload with constant memory use.
-- The subaccount, password and Supervisor mount steps, against simulated Hetzner and Supervisor APIs only.
-- Reading Storage Boxes and subaccounts from the real Hetzner API (read requests only).
+- The password and Supervisor mount steps, against simulated Hetzner and Supervisor APIs only.
 
-Not verified yet: creating a subaccount or changing its password on a real Storage Box, a WebDAV or SMB connection to a real Storage Box, mounting through a real Supervisor, and restoring a backup from it.
+Not verified yet on a real Storage Box: downloading or restoring a backup, changing a subaccount password, removing a backup location together with its subaccount, and the SMB method with a real Supervisor mount.
 
 ## Troubleshooting
 
