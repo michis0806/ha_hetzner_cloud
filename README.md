@@ -33,18 +33,18 @@ If a write action is attempted with a read-only token, the API rejects it and Ho
 HACS is built into Home Assistant as the Marketplace starting with 2026.11.
 
 1. Open Settings, then Marketplace.
-2. Use "Add from link" and enter `michis0806/ha-hetzner-cloud`. A connected GitHub account is required for custom repositories.
+2. Use "Add from link" and enter `michis0806/ha_hetzner_cloud`. A connected GitHub account is required for custom repositories.
 3. Install "Hetzner Cloud" and restart Home Assistant.
 
 ### HACS (Home Assistant 2026.10 and older)
 
 1. In HACS, open the menu and choose Custom repositories.
-2. Add `https://github.com/michis0806/ha-hetzner-cloud` with the type Integration.
+2. Add `https://github.com/michis0806/ha_hetzner_cloud` with the type Integration.
 3. Install "Hetzner Cloud" and restart Home Assistant.
 
 ### Manual
 
-1. Download the latest release from `https://github.com/michis0806/ha-hetzner-cloud/releases`.
+1. Download the latest release from `https://github.com/michis0806/ha_hetzner_cloud/releases`.
 2. Copy the `custom_components/hetzner_cloud` directory into the `custom_components` directory of your Home Assistant configuration.
 3. Restart Home Assistant.
 
@@ -194,7 +194,7 @@ Not verified yet: creating a subaccount or changing its password on a real Stora
 - No Storage Box devices: the token cannot read Storage Boxes. Check its project; a repair issue tells you if access was lost after setup.
 - Entities are unavailable: check the Home Assistant log for rate limit (HTTP 429) or connection errors, and increase the update intervals.
 - Some entities are missing: sensors for IOPS, packets and the hard reset, force power off and snapshot buttons are disabled by default. Enable them in the entity settings.
-- To report a problem, open an issue at `https://github.com/michis0806/ha-hetzner-cloud/issues` and attach diagnostics and debug logs (`custom_components.hetzner_cloud: debug` under `logger`). Remove your token from anything you post.
+- To report a problem, open an issue at `https://github.com/michis0806/ha_hetzner_cloud/issues` and attach diagnostics and debug logs (`custom_components.hetzner_cloud: debug` under `logger`). Remove your token from anything you post.
 
 ## Development
 

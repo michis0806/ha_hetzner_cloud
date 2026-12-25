@@ -78,8 +78,10 @@ PASSWORD_LENGTH = 32
 PASSWORD_SPECIALS = "-_.!"
 PASSWORD_ATTEMPTS = 3
 
-# A freshly created or changed subaccount may take a moment to become usable.
-VERIFY_ATTEMPTS = 6
+# A freshly created or changed subaccount takes a while to become usable: its
+# host name was seen to need more than 30 seconds to appear in DNS. Stay below
+# the ~100 second request limit of common reverse proxies.
+VERIFY_ATTEMPTS = 18
 VERIFY_DELAY = 5.0
 
 
