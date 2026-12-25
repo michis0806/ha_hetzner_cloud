@@ -1,5 +1,8 @@
 # Hetzner Cloud for Home Assistant
 
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=michis0806&repository=ha_hetzner_cloud&category=integration)
+[![Open your Home Assistant instance and start setting up this integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hetzner_cloud)
+
 A Home Assistant custom integration that reads and controls Hetzner Cloud servers and Hetzner Storage Boxes through the official Hetzner APIs. One API token covers both the Cloud API and the Storage Box API.
 
 This project is not affiliated with, endorsed by, or sponsored by Hetzner Online GmbH. "Hetzner" is a trademark of its owner.
@@ -28,6 +31,8 @@ If a write action is attempted with a read-only token, the API rejects it and Ho
 
 ## Installation
 
+The first button at the top of this page opens this repository in HACS or the Marketplace of your Home Assistant. After installing and restarting, the second button starts the setup of the integration.
+
 ### Marketplace (Home Assistant 2026.11 and newer)
 
 HACS is built into Home Assistant as the Marketplace starting with 2026.11.
@@ -44,7 +49,7 @@ HACS is built into Home Assistant as the Marketplace starting with 2026.11.
 
 ### Manual
 
-1. Download the latest release from `https://github.com/michis0806/ha_hetzner_cloud/releases`.
+1. Download this repository from `https://github.com/michis0806/ha_hetzner_cloud` (Code, then Download ZIP), or a release from the releases page once one exists.
 2. Copy the `custom_components/hetzner_cloud` directory into the `custom_components` directory of your Home Assistant configuration.
 3. Restart Home Assistant.
 
